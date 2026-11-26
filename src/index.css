@@ -385,6 +385,10 @@ body,
 [data-theme="light"] .text-rose-300 { color: #BE123C; }
 [data-theme="light"] .text-violet-400 { color: #6D28D9; }
 [data-theme="light"] .text-cyan-400 { color: #0E7490; }
+[data-theme="light"] .text-orange-400 { color: #C2410C; }
+[data-theme="light"] .text-orange-300 { color: #C2410C; }
+[data-theme="light"] .text-lime-400 { color: #4D7C0F; }
+[data-theme="light"] .text-lime-300 { color: #4D7C0F; }
 
 /* Preservar cores explícitas em fundos escuros/saturados no Tema Claro */
 [data-theme="light"] .bg-rose-600 .text-rose-100,

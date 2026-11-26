@@ -1,10 +1,33 @@
-import { Check, Compass, Flame, Lock, Sparkles, Target, Trophy, Zap } from 'lucide-react';
+import {
+  Award,
+  Brain,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Compass,
+  Crown,
+  Flame,
+  Gauge,
+  Grid3X3,
+  Lock,
+  Map as MapIcon,
+  Puzzle,
+  Shield,
+  Sparkles,
+  Star,
+  Target,
+  Trophy,
+  Zap,
+} from 'lucide-react';
+import { useEffect, useState } from 'react';
 import type { BrainSparkData } from '../types/brainspark';
 import { evaluateAchievements, type AchievementIconId } from '../utils/achievements';
 
 interface AchievementsViewProps {
   data: BrainSparkData;
 }
+
+const ACHIEVEMENTS_PER_PAGE = 5;
 
 function AchievementIcon({ icon, className }: { icon: AchievementIconId; className?: string }) {
   switch (icon) {
@@ -18,6 +41,26 @@ function AchievementIcon({ icon, className }: { icon: AchievementIconId; classNa
       return <Zap className={className} />;
     case 'compass':
       return <Compass className={className} />;
+    case 'award':
+      return <Award className={className} />;
+    case 'shield':
+      return <Shield className={className} />;
+    case 'map':
+      return <MapIcon className={className} />;
+    case 'star':
+      return <Star className={className} />;
+    case 'brain':
+      return <Brain className={className} />;
+    case 'puzzle':
+      return <Puzzle className={className} />;
+    case 'grid':
+      return <Grid3X3 className={className} />;
+    case 'gauge':
+      return <Gauge className={className} />;
+    case 'crown':
+      return <Crown className={className} />;
+    case 'trophy':
+      return <Trophy className={className} />;
   }
 }
 
@@ -25,6 +68,18 @@ export function AchievementsView({ data }: AchievementsViewProps) {
   const achievements = evaluateAchievements(data);
   const unlockedCount = achievements.filter((a) => a.unlocked).length;
   const totalPct = Math.round((unlockedCount / Math.max(1, achievements.length)) * 100);
+
+  const [page, setPage] = useState<number>(1);
+  const totalPages = Math.max(1, Math.ceil(achievements.length / ACHIEVEMENTS_PER_PAGE));
+
+  useEffect(() => {
+    if (page > totalPages) {
+      setPage(totalPages);
+    }
+  }, [page, totalPages]);
+
+  const startIdx = (page - 1) * ACHIEVEMENTS_PER_PAGE;
+  const paginatedAchievements = achievements.slice(startIdx, startIdx + ACHIEVEMENTS_PER_PAGE);
 
   return (
     <div className="mx-auto w-full max-w-4xl min-w-0 space-y-6 px-4 py-6 lg:px-6 lg:py-8">
@@ -64,9 +119,9 @@ export function AchievementsView({ data }: AchievementsViewProps) {
         </div>
       </section>
 
-      {/* Lista das 5 Conquistas */}
+      {/* Lista Paginada de Conquistas (máx. 5 por página) */}
       <div className="grid grid-cols-1 gap-4">
-        {achievements.map((item) => {
+        {paginatedAchievements.map((item) => {
           const pct = Math.min(100, Math.round((item.current / Math.max(1, item.target)) * 100));
           return (
             <article
@@ -128,6 +183,35 @@ export function AchievementsView({ data }: AchievementsViewProps) {
           );
         })}
       </div>
+
+      {/* Paginação (máximo 5 troféus por página) */}
+      {totalPages > 1 && (
+        <div className="pixel-panel flex items-center justify-between gap-3 px-4 py-3">
+          <button
+            type="button"
+            disabled={page <= 1}
+            onClick={() => setPage((p) => Math.max(1, p - 1))}
+            aria-label="Página anterior"
+            className="pixel-btn-secondary flex min-h-[44px] min-w-[44px] items-center justify-center disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+
+          <span className="text-xs font-semibold text-slate-400 font-mono-tabular">
+            Página {page} de {totalPages}
+          </span>
+
+          <button
+            type="button"
+            disabled={page >= totalPages}
+            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+            aria-label="Próxima página"
+            className="pixel-btn-secondary flex min-h-[44px] min-w-[44px] items-center justify-center disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

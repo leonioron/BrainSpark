@@ -1,4 +1,12 @@
-export type GameMode = 'math' | 'stroop' | 'sequence' | 'reflex' | 'pairs' | 'sudoku';
+export type GameMode =
+  | 'math'
+  | 'stroop'
+  | 'sequence'
+  | 'reflex'
+  | 'pairs'
+  | 'sudoku'
+  | 'jigsaw'
+  | 'pathlink';
 
 export type DifficultyTier = 'warmup' | 'standard' | 'blitz';
 

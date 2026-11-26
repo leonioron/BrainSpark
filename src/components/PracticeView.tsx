@@ -9,7 +9,16 @@ interface PracticeViewProps {
   onStartPractice: (mode: GameMode, difficulty: DifficultyTier) => void;
 }
 
-const MODES: GameMode[] = ['math', 'stroop', 'sequence', 'reflex', 'pairs', 'sudoku'];
+const MODES: GameMode[] = [
+  'math',
+  'stroop',
+  'sequence',
+  'reflex',
+  'pairs',
+  'sudoku',
+  'jigsaw',
+  'pathlink',
+];
 const DIFFICULTIES: DifficultyTier[] = ['warmup', 'standard', 'blitz'];
 
 function DifficultyBrainIcon({ tier }: { tier: DifficultyTier }) {
@@ -42,6 +51,8 @@ export function PracticeView({ sessions, onStartPractice }: PracticeViewProps) {
     reflex: 'standard',
     pairs: 'standard',
     sudoku: 'standard',
+    jigsaw: 'standard',
+    pathlink: 'standard',
   });
 
   return (

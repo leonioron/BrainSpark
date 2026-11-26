@@ -1,4 +1,13 @@
-import { Calculator, Grid3X3, Layers, Palette, Table2, Zap } from 'lucide-react';
+import {
+  Calculator,
+  Grid3X3,
+  Layers,
+  Palette,
+  Puzzle,
+  Route,
+  Table2,
+  Zap,
+} from 'lucide-react';
 import type { GameMode } from '../types/brainspark';
 
 interface ModeIconProps {
@@ -20,6 +29,10 @@ export function ModeIcon({ mode, className = 'h-5 w-5' }: ModeIconProps) {
       return <Layers className={className} />;
     case 'sudoku':
       return <Table2 className={className} />;
+    case 'jigsaw':
+      return <Puzzle className={className} />;
+    case 'pathlink':
+      return <Route className={className} />;
   }
 }
 
@@ -64,6 +77,18 @@ export function getModeAccentClasses(mode: GameMode): {
         iconBox: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/25',
         text: 'text-cyan-400',
         bar: 'bg-cyan-500',
+      };
+    case 'jigsaw':
+      return {
+        iconBox: 'bg-orange-500/15 text-orange-400 border-orange-500/25',
+        text: 'text-orange-400',
+        bar: 'bg-orange-500',
+      };
+    case 'pathlink':
+      return {
+        iconBox: 'bg-lime-500/15 text-lime-400 border-lime-500/25',
+        text: 'text-lime-400',
+        bar: 'bg-lime-500',
       };
   }
 }

@@ -22,7 +22,16 @@ export function validateDailyXpGoal(value: number): { valid: boolean; clamped: n
   return { valid: true, clamped: rounded };
 }
 
-const VALID_MODES = new Set(['math', 'stroop', 'sequence', 'reflex', 'pairs', 'sudoku']);
+const VALID_MODES = new Set([
+  'math',
+  'stroop',
+  'sequence',
+  'reflex',
+  'pairs',
+  'sudoku',
+  'jigsaw',
+  'pathlink',
+]);
 const VALID_DIFFICULTIES = new Set(['warmup', 'standard', 'blitz']);
 const VALID_THEMES = new Set<AppTheme>(['dark', 'light', 'colorful', 'forest']);
 const VALID_NODE_IDS = new Set(SPARK_NODES.map((n) => n.id));

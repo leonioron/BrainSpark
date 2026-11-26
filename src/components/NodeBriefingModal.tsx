@@ -73,7 +73,13 @@ export function NodeBriefingModal({
         <div className="pixel-inset mt-5 grid grid-cols-3 gap-3 p-3.5 text-center">
           <div className="min-w-0">
             <p className="text-xs text-slate-400">
-              {node.mode === 'pairs' ? 'Pares' : node.mode === 'sudoku' ? 'Células' : 'Rodadas'}
+              {node.mode === 'pairs'
+                ? 'Pares'
+                : node.mode === 'sudoku'
+                  ? 'Células'
+                  : node.mode === 'jigsaw' || node.mode === 'pathlink'
+                    ? 'Peças'
+                    : 'Rodadas'}
             </p>
             <p className="mt-0.5 text-lg font-bold text-slate-100 font-mono-tabular">
               {tierConfig.roundCount}

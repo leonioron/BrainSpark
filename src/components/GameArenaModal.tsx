@@ -5,10 +5,13 @@ import {
   Compass,
   Crown,
   Diamond,
+  Eye,
+  EyeOff,
   Feather,
   Flame,
   Heart,
   HelpCircle,
+  KeyRound,
   Moon,
   Music,
   RotateCcw,
@@ -31,8 +34,22 @@ import type {
 } from '../types/brainspark';
 import { soundFx } from '../utils/audio';
 import { calculateStarRating } from '../utils/brainAge';
+import {
+  countCorrectPieces,
+  createJigsawPuzzle,
+  type JigsawPuzzle,
+} from '../utils/jigsaw';
+import {
+  createPathLinkPuzzle,
+  tracePathLinkFlow,
+  type FlowSegment,
+  type PathLinkPuzzle,
+  type PathLinkTile,
+} from '../utils/pathlink';
 import { createSudokuPuzzle, type SudokuPuzzle } from '../utils/sudoku';
+import { JigsawArtSvg } from './JigsawArt';
 import { getModeAccentClasses, ModeIcon } from './ModeIcon';
+import { PathLinkTileSvg } from './PathLinkTileSvg';
 
 interface GameArenaModalProps {
   mode: GameMode;
@@ -305,8 +322,28 @@ export function GameArenaModal({
   const [errorCellKey, setErrorCellKey] = useState<string | null>(null);
   const [sudokuMistakes, setSudokuMistakes] = useState<number>(0);
 
+  // Quebra-Cabeça (8, 16, 24 peças)
+  const [jigsawPuzzle, setJigsawPuzzle] = useState<JigsawPuzzle>(() =>
+    createJigsawPuzzle(difficulty),
+  );
+  const [jigsawOrder, setJigsawOrder] = useState<number[]>(() => [...jigsawPuzzle.initialOrder]);
+  const [jigsawSelectedSlot, setJigsawSelectedSlot] = useState<number | null>(null);
+  const [jigsawSwaps, setJigsawSwaps] = useState<number>(0);
+  const [jigsawPeek, setJigsawPeek] = useState<boolean>(false);
+
+  // Caminho Lógico A -> B (8, 16, 24 peças)
+  const [pathPuzzle, setPathPuzzle] = useState<PathLinkPuzzle>(() =>
+    createPathLinkPuzzle(difficulty),
+  );
+  const [pathTiles, setPathTiles] = useState<PathLinkTile[]>(() =>
+    pathPuzzle.tiles.map((t) => ({ ...t })),
+  );
+  const [pathTaps, setPathTaps] = useState<number>(0);
+  const [pathOrbPos, setPathOrbPos] = useState<{ x: number; y: number } | null>(null);
+
   const promptStartRef = useRef<number>(0);
   const timersRef = useRef<number[]>([]);
+  const rafRef = useRef<number | null>(null);
   const lockedRef = useRef<boolean>(false);
   const soundEnabledRef = useRef<boolean>(soundEnabled);
 
@@ -324,6 +361,10 @@ export function GameArenaModal({
   const clearAllTimers = useCallback(() => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
     timersRef.current = [];
+    if (rafRef.current !== null) {
+      window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
   }, []);
 
   const scheduleTimer = useCallback((fn: () => void, ms: number) => {
@@ -476,6 +517,11 @@ export function GameArenaModal({
     setFlippedIndices([]);
     setSelectedCell(null);
     setErrorCellKey(null);
+    setJigsawSelectedSlot(null);
+    setJigsawSwaps(0);
+    setJigsawPeek(false);
+    setPathTaps(0);
+    setPathOrbPos(null);
     statsRef.current = { correctCount: 0, reactionTimes: [], maxSpan: 0, mistakes: 0 };
     lockedRef.current = false;
 
@@ -505,6 +551,23 @@ export function GameArenaModal({
           }
         }
       }
+      promptStartRef.current = performance.now();
+    } else if (mode === 'jigsaw') {
+      const freshJigsaw = createJigsawPuzzle(difficulty);
+      setJigsawPuzzle(freshJigsaw);
+      setJigsawOrder([...freshJigsaw.initialOrder]);
+      const initCorrect = countCorrectPieces(freshJigsaw.initialOrder);
+      statsRef.current.correctCount = initCorrect;
+      setCorrectCount(initCorrect);
+      setRoundIdx(initCorrect);
+      promptStartRef.current = performance.now();
+    } else if (mode === 'pathlink') {
+      const freshPath = createPathLinkPuzzle(difficulty);
+      const copiedTiles = freshPath.tiles.map((t) => ({ ...t }));
+      setPathPuzzle(freshPath);
+      setPathTiles(copiedTiles);
+      const initialFlow = tracePathLinkFlow(copiedTiles, freshPath.cols, freshPath.rows);
+      setRoundIdx(Math.min(freshPath.totalPieces, initialFlow.segments.length));
       promptStartRef.current = performance.now();
     }
   }, [difficulty, mode, startReflexRound, startSequenceRound]);
@@ -912,6 +975,155 @@ export function GameArenaModal({
     }
   };
 
+  // Quebra-Cabeça: trocar duas peças de lugar
+  const handleJigsawSlotTap = (slotIdx: number) => {
+    if (phase !== 'PLAYING' || mode !== 'jigsaw' || lockedRef.current || jigsawPeek) return;
+
+    if (jigsawSelectedSlot === null) {
+      setJigsawSelectedSlot(slotIdx);
+      soundFx.tick(soundEnabledRef.current);
+      return;
+    }
+
+    if (jigsawSelectedSlot === slotIdx) {
+      setJigsawSelectedSlot(null);
+      return;
+    }
+
+    const nextOrder = [...jigsawOrder];
+    const tmp = nextOrder[jigsawSelectedSlot];
+    nextOrder[jigsawSelectedSlot] = nextOrder[slotIdx];
+    nextOrder[slotIdx] = tmp;
+
+    const landedCorrect =
+      nextOrder[jigsawSelectedSlot] === jigsawSelectedSlot || nextOrder[slotIdx] === slotIdx;
+
+    const elapsedMs = Math.max(220, Math.round(performance.now() - promptStartRef.current));
+    promptStartRef.current = performance.now();
+    statsRef.current.reactionTimes.push(elapsedMs);
+    setReactionTimes([...statsRef.current.reactionTimes]);
+
+    const nextSwaps = jigsawSwaps + 1;
+    const nextCorrect = countCorrectPieces(nextOrder);
+    statsRef.current.correctCount = nextCorrect;
+
+    setJigsawOrder(nextOrder);
+    setJigsawSelectedSlot(null);
+    setJigsawSwaps(nextSwaps);
+    setCorrectCount(nextCorrect);
+    setRoundIdx(nextCorrect);
+
+    if (nextCorrect >= jigsawPuzzle.totalPieces) {
+      lockedRef.current = true;
+      soundFx.correct(soundEnabledRef.current);
+      setFeedbackBanner({
+        ok: true,
+        label: `Imagem montada em ${nextSwaps} trocas!`,
+      });
+      const acc = Math.min(
+        100,
+        Math.max(
+          60,
+          Math.round((jigsawPuzzle.optimalSwaps / Math.max(jigsawPuzzle.optimalSwaps, nextSwaps)) * 100),
+        ),
+      );
+      scheduleTimer(() => finishGame(acc), 700);
+    } else if (landedCorrect) {
+      soundFx.correct(soundEnabledRef.current);
+      setFeedbackBanner({
+        ok: true,
+        label: `Peça encaixada! (${nextCorrect}/${jigsawPuzzle.totalPieces})`,
+      });
+    } else {
+      soundFx.tile(soundEnabledRef.current, slotIdx % 9);
+      setFeedbackBanner(null);
+    }
+  };
+
+  // Caminho Lógico: animar objeto de A -> B ao conectar a rota
+  const animatePathObject = useCallback(
+    (segments: FlowSegment[], cols: number, rows: number, finalAccuracy: number) => {
+      const waypoints: { x: number; y: number }[] = [{ x: 50, y: 6 }];
+      for (const seg of segments) {
+        waypoints.push({ x: seg.col * 100 + 50, y: seg.row * 100 + 50 });
+      }
+      waypoints.push({ x: (cols - 1) * 100 + 50, y: rows * 100 - 6 });
+
+      const totalSegs = waypoints.length - 1;
+      const durationMs = Math.min(1350, Math.max(700, totalSegs * 75));
+      const startTime = performance.now();
+
+      const step = (now: number) => {
+        const t = Math.min(1, (now - startTime) / durationMs);
+        const scaled = t * totalSegs;
+        const idx = Math.min(totalSegs - 1, Math.floor(scaled));
+        const localT = scaled - idx;
+        const p0 = waypoints[idx];
+        const p1 = waypoints[idx + 1];
+        setPathOrbPos({
+          x: p0.x + (p1.x - p0.x) * localT,
+          y: p0.y + (p1.y - p0.y) * localT,
+        });
+
+        if (t < 1) {
+          rafRef.current = window.requestAnimationFrame(step);
+        } else {
+          rafRef.current = null;
+          soundFx.correct(soundEnabledRef.current);
+          scheduleTimer(() => finishGame(finalAccuracy), 320);
+        }
+      };
+
+      rafRef.current = window.requestAnimationFrame(step);
+    },
+    [finishGame, scheduleTimer],
+  );
+
+  // Caminho Lógico: girar bloco em 90°
+  const handlePathTileTap = (tileIdx: number) => {
+    if (phase !== 'PLAYING' || mode !== 'pathlink' || lockedRef.current) return;
+
+    const elapsedMs = Math.max(180, Math.round(performance.now() - promptStartRef.current));
+    promptStartRef.current = performance.now();
+    statsRef.current.reactionTimes.push(elapsedMs);
+    setReactionTimes([...statsRef.current.reactionTimes]);
+
+    const nextTaps = pathTaps + 1;
+    const nextTiles = pathTiles.map((tile, idx) =>
+      idx === tileIdx ? { ...tile, rotation: (tile.rotation + 1) % 4 } : tile,
+    );
+    setPathTiles(nextTiles);
+    setPathTaps(nextTaps);
+
+    const nextFlow = tracePathLinkFlow(nextTiles, pathPuzzle.cols, pathPuzzle.rows);
+    setRoundIdx(Math.min(pathPuzzle.totalPieces, nextFlow.segments.length));
+
+    if (nextFlow.solved) {
+      lockedRef.current = true;
+      statsRef.current.correctCount = pathPuzzle.totalPieces;
+      setCorrectCount(pathPuzzle.totalPieces);
+      setRoundIdx(pathPuzzle.totalPieces);
+      soundFx.go(soundEnabledRef.current);
+      setFeedbackBanner({ ok: true, label: 'Rota A → B conectada!' });
+
+      const acc = Math.min(
+        100,
+        Math.max(
+          60,
+          Math.round((pathPuzzle.optimalTaps / Math.max(pathPuzzle.optimalTaps, nextTaps)) * 100),
+        ),
+      );
+      animatePathObject(nextFlow.segments, pathPuzzle.cols, pathPuzzle.rows, acc);
+    } else {
+      soundFx.tile(soundEnabledRef.current, tileIdx % 9);
+    }
+  };
+
+  const pathFlow = useMemo(
+    () => tracePathLinkFlow(pathTiles, pathPuzzle.cols, pathPuzzle.rows),
+    [pathTiles, pathPuzzle.cols, pathPuzzle.rows],
+  );
+
   const totalStepsCount =
     mode === 'sudoku' ? sudokuPuzzle.emptyCount : tierConfig.roundCount;
 
@@ -957,7 +1169,7 @@ export function GameArenaModal({
               {gameDef.title} · {tierConfig.label}
             </span>
             <span className="font-mono-tabular shrink-0 text-amber-300">
-              {mode === 'pairs' || mode === 'sudoku'
+              {mode === 'pairs' || mode === 'sudoku' || mode === 'jigsaw' || mode === 'pathlink'
                 ? `${roundIdx} / ${totalStepsCount}`
                 : `${Math.min(roundIdx + (phase === 'PLAYING' ? 1 : 0), totalStepsCount)} / ${totalStepsCount}`}
             </span>
@@ -1009,6 +1221,14 @@ export function GameArenaModal({
               ) : mode === 'sudoku' ? (
                 <span>
                   PREENCHIDAS: {correctCount}/{sudokuPuzzle.emptyCount} · ERROS: {sudokuMistakes}
+                </span>
+              ) : mode === 'jigsaw' ? (
+                <span>
+                  NO LUGAR: {correctCount}/{jigsawPuzzle.totalPieces} · TROCAS: {jigsawSwaps}
+                </span>
+              ) : mode === 'pathlink' ? (
+                <span>
+                  CONECTADOS: {pathFlow.segments.length} · GIROS: {pathTaps}
                 </span>
               ) : (
                 <span>ACERTOS: {correctCount}</span>
@@ -1290,6 +1510,186 @@ export function GameArenaModal({
                       {num}
                     </button>
                   ))}
+                </div>
+              </div>
+            )}
+
+            {/* QUEBRA-CABEÇA TRADICIONAL (8, 16, 24 peças) */}
+            {mode === 'jigsaw' && (
+              <div className="flex flex-col items-center gap-3">
+                <div className="flex w-full max-w-[336px] items-center justify-between gap-2">
+                  <span className="font-pixel truncate text-[11px] uppercase text-amber-400">
+                    {jigsawPuzzle.artTitle}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setJigsawPeek((prev) => !prev)}
+                    className="pixel-btn-secondary flex min-h-[44px] shrink-0 items-center gap-1.5 px-3 font-pixel text-[10px] font-bold uppercase whitespace-nowrap"
+                  >
+                    {jigsawPeek ? (
+                      <>
+                        <EyeOff className="h-3.5 w-3.5" />
+                        <span>Voltar</span>
+                      </>
+                    ) : (
+                      <>
+                        <Eye className="h-3.5 w-3.5" />
+                        <span>Ver Imagem</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <div
+                  className={`pixel-panel w-full overflow-hidden rounded-md p-2 ${
+                    jigsawPuzzle.rows === 6 ? 'max-w-[288px]' : 'max-w-[336px]'
+                  }`}
+                >
+                  {jigsawPeek ? (
+                    <div
+                      className="w-full overflow-hidden border-2 border-amber-400/70"
+                      style={{
+                        aspectRatio: `${jigsawPuzzle.cols} / ${jigsawPuzzle.rows}`,
+                      }}
+                    >
+                      <JigsawArtSvg
+                        artId={jigsawPuzzle.artId}
+                        cols={jigsawPuzzle.cols}
+                        rows={jigsawPuzzle.rows}
+                      />
+                    </div>
+                  ) : (
+                    <div
+                      className={`grid w-full grid-cols-4 transition-all ${
+                        correctCount >= jigsawPuzzle.totalPieces ? 'gap-0' : 'gap-1'
+                      }`}
+                    >
+                      {jigsawOrder.map((pieceId, slotIdx) => {
+                        const isSelected = jigsawSelectedSlot === slotIdx;
+                        const isInPlace = pieceId === slotIdx;
+                        const solvedAll = correctCount >= jigsawPuzzle.totalPieces;
+
+                        return (
+                          <button
+                            key={slotIdx}
+                            type="button"
+                            onClick={() => handleJigsawSlotTap(slotIdx)}
+                            aria-label={`Posição ${slotIdx + 1}${isSelected ? ' selecionada' : ''}`}
+                            className={`relative aspect-square min-h-[44px] w-full overflow-hidden transition-transform focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                              solvedAll
+                                ? 'border-0'
+                                : isSelected
+                                  ? 'z-10 scale-[0.94] border-2 border-amber-300 ring-2 ring-amber-400'
+                                  : isInPlace
+                                    ? 'border-2 border-emerald-400/80'
+                                    : 'border border-black/60 hover:brightness-110'
+                            }`}
+                          >
+                            <JigsawArtSvg
+                              artId={jigsawPuzzle.artId}
+                              cols={jigsawPuzzle.cols}
+                              rows={jigsawPuzzle.rows}
+                              pieceIndex={pieceId}
+                            />
+                            {isInPlace && !solvedAll && (
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute right-1 top-1 h-2.5 w-2.5 border border-[#090D14] bg-emerald-400"
+                              />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* CAMINHO LÓGICO A -> B (8, 16, 24 peças) */}
+            {mode === 'pathlink' && (
+              <div className="flex flex-col items-center gap-1.5">
+                <div
+                  className={`w-full rounded-md border-4 border-[#0E4A32] bg-[#0B2B1E] p-2.5 shadow-[4px_4px_0_0_var(--bs-shadow)] ${
+                    pathPuzzle.rows === 6 ? 'max-w-[288px]' : 'max-w-[336px]'
+                  }`}
+                >
+                  {/* Marcador de Entrada A (acima da 1ª coluna) */}
+                  <div className="grid grid-cols-4 pb-1">
+                    <div className="flex flex-col items-center justify-end">
+                      <span className="font-pixel text-[10px] font-bold text-amber-300">A</span>
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 h-0 w-0 border-l-[7px] border-r-[7px] border-t-[10px] border-l-transparent border-r-transparent border-t-slate-100"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Tabuleiro de Peças + Objeto Animado */}
+                  <div className="relative grid w-full grid-cols-4 border-2 border-[#061A12]">
+                    {pathTiles.map((tile, idx) => {
+                      const key = `${tile.row}-${tile.col}`;
+                      const energizedSet = pathFlow.energizedMap.get(key);
+                      const energizedH = energizedSet?.has('H') ?? false;
+                      const energizedV = energizedSet?.has('V') ?? false;
+                      const energizedAll = energizedSet?.has('ALL') ?? false;
+
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => handlePathTileTap(idx)}
+                          aria-label={`Bloco linha ${tile.row + 1} coluna ${tile.col + 1}, toque para girar`}
+                          className="aspect-square min-h-[44px] w-full border-[0.5px] border-[#092418]/75 p-0 transition-transform active:scale-[0.95] focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                        >
+                          <PathLinkTileSvg
+                            kind={tile.kind}
+                            rotation={tile.rotation}
+                            energizedH={energizedH}
+                            energizedV={energizedV}
+                            energizedAll={energizedAll}
+                          />
+                        </button>
+                      );
+                    })}
+
+                    {/* Objeto brilhante percorrendo de A até B ao concluir */}
+                    {pathOrbPos && (
+                      <svg
+                        viewBox={`0 0 ${pathPuzzle.cols * 100} ${pathPuzzle.rows * 100}`}
+                        className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+                        aria-hidden="true"
+                      >
+                        <circle
+                          cx={pathOrbPos.x}
+                          cy={pathOrbPos.y}
+                          r="20"
+                          fill="#FACC15"
+                          opacity="0.4"
+                        />
+                        <circle
+                          cx={pathOrbPos.x}
+                          cy={pathOrbPos.y}
+                          r="12"
+                          fill="#FEF08A"
+                          stroke="#090D14"
+                          strokeWidth="4"
+                        />
+                      </svg>
+                    )}
+                  </div>
+
+                  {/* Marcador de Chegada B (abaixo da última coluna) */}
+                  <div className="grid grid-cols-4 pt-1">
+                    <div className="col-start-4 flex flex-col items-center justify-start">
+                      <KeyRound
+                        className={`h-5 w-5 ${
+                          pathFlow.solved ? 'text-amber-300 scale-110' : 'text-amber-400'
+                        } transition-transform`}
+                      />
+                      <span className="font-pixel text-[10px] font-bold text-amber-300">B</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             )}

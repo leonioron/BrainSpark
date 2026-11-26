@@ -77,7 +77,16 @@ export function computeEstimatedBrainAge(sessions: SessionRecord[]): number | nu
 }
 
 export function computeDomainBreakdown(sessions: SessionRecord[]): DomainPerformance[] {
-  const modes: GameMode[] = ['math', 'stroop', 'sequence', 'reflex', 'pairs', 'sudoku'];
+  const modes: GameMode[] = [
+    'math',
+    'stroop',
+    'sequence',
+    'reflex',
+    'pairs',
+    'sudoku',
+    'jigsaw',
+    'pathlink',
+  ];
 
   return modes.map((mode) => {
     const def = GAME_CATALOG[mode];
