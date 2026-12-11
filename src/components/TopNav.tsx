@@ -22,14 +22,7 @@ export function TopNav({
   onQuickTrain,
 }: TopNavProps) {
   return (
-    <>
-      <div
-        aria-hidden="true"
-        className="pixel-safe-top fixed top-0 left-0 right-0 z-50 h-safe-top"
-      />
-      <div aria-hidden="true" className="h-safe-top w-full shrink-0" />
-
-      <header className="pixel-header sticky top-safe-top z-40 backdrop-blur-sm">
+      <header className="pixel-header sticky top-0 z-40 pt-safe-top backdrop-blur-sm">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 lg:h-16 lg:gap-8 lg:px-6">
           <button
             type="button"
@@ -87,6 +80,5 @@ export function TopNav({
           </div>
         </div>
       </header>
-    </>
   );
 }

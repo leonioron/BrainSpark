@@ -1147,7 +1147,7 @@ export function GameArenaModal({
       role="dialog"
       aria-modal="true"
       aria-label={`Arena de Treino: ${gameDef.title}`}
-      className="fixed inset-0 z-50 flex flex-col bg-pixel-grid pt-safe-top"
+      className="fixed inset-0 z-50 flex flex-col bg-pixel-grid pt-safe-top pb-safe-bottom"
     >
       {/* HUD Superior da Arena 16-bit */}
       <div className="pixel-header mx-auto flex w-full max-w-2xl min-w-0 items-center justify-between gap-3 px-4 py-3">

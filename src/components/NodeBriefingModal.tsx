@@ -29,7 +29,7 @@ export function NodeBriefingModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="briefing-title"
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 backdrop-blur-xs pt-safe-top sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 backdrop-blur-xs pt-safe-top pb-safe-bottom sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div

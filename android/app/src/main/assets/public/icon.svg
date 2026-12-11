@@ -1,5 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
-  <rect width="512" height="512" rx="112" fill="#090D14"/>
-  <circle cx="256" cy="256" r="176" fill="#121824" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="14"/>
-  <path d="M276 116L170 270H253L236 396L342 238H259L276 116Z" fill="#F59E0B"/>
+  <defs>
+    <linearGradient id="bsOrangeBg" x1="256" y1="24" x2="256" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF9933" />
+      <stop offset="58%" stop-color="#EE7800" />
+      <stop offset="100%" stop-color="#D66400" />
+    </linearGradient>
+    <linearGradient id="bsTopSheen" x1="256" y1="24" x2="256" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Base bevel (bottom tactile depth) -->
+  <rect x="20" y="28" width="472" height="464" rx="112" fill="#A64B00" />
+
+  <!-- Main glossy orange badge matching TopNav .pixel-brand-badge -->
+  <rect x="20" y="20" width="472" height="456" rx="112" fill="url(#bsOrangeBg)" stroke="#FFC988" stroke-width="16" />
+
+  <!-- Soft 3DS glossy top highlight -->
+  <rect x="44" y="38" width="424" height="176" rx="84" fill="url(#bsTopSheen)" />
+
+  <!-- Subtle bolt drop shadow -->
+  <path
+    d="M276 116 L142 276 H254 L236 404 L370 244 H258 L276 116 Z"
+    fill="#A64B00"
+    fill-opacity="0.45"
+    stroke="#A64B00"
+    stroke-opacity="0.45"
+    stroke-width="18"
+    stroke-linejoin="round"
+  />
+
+  <!-- Crisp white Zap lightning bolt matching header icon -->
+  <path
+    d="M276 106 L142 266 H254 L236 394 L370 234 H258 L276 106 Z"
+    fill="#FFFFFF"
+    stroke="#FFFFFF"
+    stroke-width="18"
+    stroke-linejoin="round"
+  />
 </svg>

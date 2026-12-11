@@ -41,20 +41,20 @@ const THEME_OPTIONS: {
   {
     id: 'handheld',
     label: 'Portátil',
-    desc: 'Creme + botões 3DS (Padrão)',
-    swatches: ['#EFE7A3', '#F7F5EA', '#EE7800'],
+    desc: 'Creme + laranja (Padrão)',
+    swatches: ['#EFE7A3', '#FAF8F0', '#EE7800'],
   },
   {
     id: 'light',
     label: 'Claro',
-    desc: 'Cinza retrô suave',
-    swatches: ['#C6D0DC', '#D8E0EA', '#B45309'],
+    desc: 'Prata suave + âmbar',
+    swatches: ['#CED8E4', '#F7FAFD', '#F59E0B'],
   },
   {
     id: 'dark',
     label: 'Escuro',
     desc: 'Noturno + âmbar',
-    swatches: ['#090D14', '#121824', '#F59E0B'],
+    swatches: ['#0E1420', '#212D44', '#F59E0B'],
   },
 ];
 
@@ -409,7 +409,7 @@ export function ProfileView({
           role="dialog"
           aria-modal="true"
           aria-label="Backup JSON bruto"
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 backdrop-blur-xs pt-safe-top sm:items-center sm:p-4"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 backdrop-blur-xs pt-safe-top pb-safe-bottom sm:items-center sm:p-4"
           onClick={() => setShowCopyJsonModal(false)}
         >
           <div

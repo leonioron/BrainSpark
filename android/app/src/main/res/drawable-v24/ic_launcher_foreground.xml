@@ -3,13 +3,18 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Subtle shadow under bolt -->
     <path
-        android:fillColor="#121824"
-        android:pathData="M54,54m-31,0a31,31 0,1 1,62 0a31,31 0,1 1,-62 0"
-        android:strokeWidth="2.5"
-        android:strokeColor="#F59E0B"
-        android:strokeAlpha="0.55" />
+        android:fillColor="#66A64B00"
+        android:pathData="M57.2,28.5 L35.8,54.8 H53.6 L50.8,76.5 L72.2,50.2 H54.4 L57.2,28.5 Z"
+        android:strokeWidth="2.8"
+        android:strokeColor="#66A64B00"
+        android:strokeLineJoin="round" />
+    <!-- Crisp white Zap lightning bolt matching header icon -->
     <path
-        android:fillColor="#F59E0B"
-        android:pathData="M57.5,29L39,55.5H53.5L50.5,79L69,50.5H54.5L57.5,29Z" />
+        android:fillColor="#FFFFFF"
+        android:pathData="M57.2,26.8 L35.8,53.1 H53.6 L50.8,74.8 L72.2,48.5 H54.4 L57.2,26.8 Z"
+        android:strokeWidth="2.8"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineJoin="round" />
 </vector>

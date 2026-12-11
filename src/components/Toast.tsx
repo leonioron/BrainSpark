@@ -26,7 +26,7 @@ export function Toast({ toast, onDismiss }: ToastProps) {
         : Info;
 
   return (
-    <div className="pointer-events-none fixed bottom-20 left-4 right-4 z-50 flex justify-center lg:bottom-6 lg:left-auto lg:right-6">
+    <div className="pointer-events-none fixed bottom-toast-safe left-4 right-4 z-50 flex justify-center lg:bottom-6 lg:left-auto lg:right-6">
       <div
         role="status"
         aria-live="polite"

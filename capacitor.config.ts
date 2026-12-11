@@ -4,12 +4,12 @@ const config: CapacitorConfig = {
   appId: 'com.brainspark.app',
   appName: 'BrainSpark',
   webDir: 'dist',
-  backgroundColor: '#090D14',
+  backgroundColor: '#EFE7A3',
   server: {
     androidScheme: 'https',
   },
   android: {
-    backgroundColor: '#090D14',
+    backgroundColor: '#EFE7A3',
   },
 };
 

@@ -85,8 +85,8 @@ export default function App() {
     if (metaThemeColor) {
       const colorMap: Record<AppTheme, string> = {
         handheld: '#EFE7A3',
-        light: '#C5D0DD',
-        dark: '#090D14',
+        light: '#CED8E4',
+        dark: '#0E1420',
       };
       metaThemeColor.setAttribute('content', colorMap[activeTheme] ?? '#EFE7A3');
     }
@@ -298,7 +298,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full min-w-0 bg-pixel-grid text-slate-100 overflow-x-clip pb-24 lg:pb-10">
+    <div className="min-h-screen w-full min-w-0 bg-pixel-grid text-slate-100 overflow-x-clip pb-main-nav lg:pb-10">
       <TopNav
         activeTab={activeTab}
         onSelectTab={setActiveTab}

@@ -48,12 +48,15 @@ Para gerar o APK Android, consulte [`BUILD_APK.md`](./BUILD_APK.md).
   - Adicionado **Quebra-Cabeça** tradicional com 4 ilustrações 16-bit e botão para espiar a imagem original.
   - Adicionado **Caminho Lógico** com rotação de peças (retas, curvas e pontes de passagem dupla) para conectar o ponto **A** ao ponto **B** com animação do objeto ao completar o trajeto.
 - **Visual Portátil (3DS) como Padrão**:
-  - Bordas arredondadas aplicadas em painéis, cartões, botões, seletores, abas e tabuleiros de jogo.
-  - Novo tema **Portátil** (fundo creme pastel pontilhado, superfícies peroladas e destaque laranja) definido como **tema padrão** do aplicativo, com tipografia arredondada (`M PLUS Rounded 1c`) inspirada na interface do Nintendo 3DS.
-  - Removidos os temas *Arcade* e *Selva*, mantendo os 3 temas principais: **Portátil**, **Claro** e **Escuro**.
+  - Bordas arredondadas, divisores pontilhados e acabamento perolado em relevo aplicados de forma unificada nos **3 temas** (**Portátil**, **Claro** e **Escuro**).
+  - Novo tema **Portátil** (fundo creme pastel pontilhado `#EFE7A3`, superfícies peroladas e destaque laranja `#EE7800`) definido como **tema padrão** do aplicativo, com tipografia arredondada (`M PLUS Rounded 1c`) inspirada na interface do Nintendo 3DS.
+  - Removidos os temas *Arcade* e *Selva*.
+  - Ícone do app (Web/PWA e launcher adaptativo Android) atualizado para o mesmo emblema laranja brilhante com raio branco exibido no cabeçalho.
+- **Área Segura Nativa Android 15/16+ (Edge-to-Edge)**:
+  - Configuração nativa de `WindowInsetsCompat` (`systemBars`, `displayCutout`, `ime`) com `WindowInsetsCompat.CONSUMED` e ícones escuros nas barras do sistema em `MainActivity.java`, `backgroundColor: '#EFE7A3'` no Capacitor e variáveis CSS `env(safe-area-inset-*)` sem espaçamento duplicado.
 - **Trilha e Estatísticas**: Expansão da Trilha de Treino para 24 fases (3 capítulos) e integração dos 2 novos modos em Prática, Status Cognitivo e Pilares.
 - **Troféus**: Catálogo ampliado de 5 para **15 troféus** cobrindo precisão, ofensiva, trilha, dificuldade máxima, puzzles, lógica, reflexo e metas de XP, com paginação de no máximo **5 troféus por página**.
-- **Tema Claro & Android**: Ajustes de contraste para os novos jogos no Tema Claro e atualização de versão no projeto Android (`versionCode 2`, `versionName "1.1.0"`).
+- **Android**: Atualização de versão no projeto Android (`versionCode 2`, `versionName "1.1.0"`).
 
 ### v1.0.0
 - **Idioma & Cabeçalho**: Interface totalmente traduzida para **Português (PT-BR)** mantendo o nome **BrainSpark**, com exibição da versão (`v1.0.0`) ao lado do título, indicadores reposicionados no card de XP e correção de espaçamento do cabeçalho fixo.
