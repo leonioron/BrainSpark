@@ -12,7 +12,7 @@ export type DifficultyTier = 'warmup' | 'standard' | 'blitz';
 
 export type AppTab = 'path' | 'practice' | 'stats' | 'achievements' | 'profile';
 
-export type AppTheme = 'dark' | 'light' | 'colorful' | 'forest';
+export type AppTheme = 'handheld' | 'light' | 'dark';
 
 export type GamePhase = 'COUNTDOWN' | 'PLAYING' | 'ROUND_SUMMARY';
 

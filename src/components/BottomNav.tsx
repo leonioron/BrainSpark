@@ -41,10 +41,10 @@ export function BottomNav({ activeTab, onSelectTab }: BottomNavProps) {
               }`}
             >
               {isActive && (
-                <span className="absolute top-0 h-0.5 w-7 bg-amber-400" />
+                <span className="absolute top-0 h-1 w-7 rounded-full bg-amber-400" />
               )}
               <Icon className={`h-5 w-5 shrink-0 ${isActive ? 'stroke-[2.5]' : 'stroke-[1.9]'}`} />
-              <span className="font-pixel w-full truncate text-center text-[9.5px] font-bold tracking-tight">
+              <span className="font-pixel w-full truncate text-center text-[10.5px] font-bold tracking-tight">
                 {tab.label}
               </span>
             </button>

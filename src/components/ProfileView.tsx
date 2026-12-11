@@ -39,10 +39,10 @@ const THEME_OPTIONS: {
   swatches: [string, string, string];
 }[] = [
   {
-    id: 'dark',
-    label: 'Escuro',
-    desc: 'Noturno + âmbar',
-    swatches: ['#090D14', '#121824', '#F59E0B'],
+    id: 'handheld',
+    label: 'Portátil',
+    desc: 'Creme + botões 3DS (Padrão)',
+    swatches: ['#EFE7A3', '#F7F5EA', '#EE7800'],
   },
   {
     id: 'light',
@@ -51,16 +51,10 @@ const THEME_OPTIONS: {
     swatches: ['#C6D0DC', '#D8E0EA', '#B45309'],
   },
   {
-    id: 'colorful',
-    label: 'Arcade',
-    desc: 'Índigo + ciano neon',
-    swatches: ['#150C2E', '#22D3EE', '#EC4899'],
-  },
-  {
-    id: 'forest',
-    label: 'Selva',
-    desc: 'Verde + laranja 16-bit',
-    swatches: ['#183D22', '#22522F', '#FB923C'],
+    id: 'dark',
+    label: 'Escuro',
+    desc: 'Noturno + âmbar',
+    swatches: ['#090D14', '#121824', '#F59E0B'],
   },
 ];
 
@@ -238,9 +232,9 @@ export function ProfileView({
             Personalize o estilo visual do BrainSpark
           </p>
 
-          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             {THEME_OPTIONS.map((option) => {
-              const isSelected = (profile.theme || 'dark') === option.id;
+              const isSelected = (profile.theme || 'handheld') === option.id;
               return (
                 <button
                   key={option.id}
@@ -250,7 +244,7 @@ export function ProfileView({
                     onUpdateProfile({ theme: option.id });
                     onNotify(`Tema "${option.label}" ativado.`, 'info');
                   }}
-                  className={`flex min-h-[76px] flex-col items-start justify-between gap-2 border-2 border-b-4 p-3 text-left transition-all ${
+                  className={`flex min-h-[76px] flex-col items-start justify-between gap-2 rounded-2xl border-2 border-b-4 p-3 text-left transition-all ${
                     isSelected
                       ? 'pixel-chip-active'
                       : 'pixel-chip-idle'
@@ -261,7 +255,7 @@ export function ProfileView({
                     {option.swatches.map((hex, i) => (
                       <span
                         key={i}
-                        className="h-4 w-4 border border-black/45"
+                        className="h-4 w-4 rounded border border-black/35"
                         style={{ backgroundColor: hex }}
                       />
                     ))}
@@ -380,7 +374,7 @@ export function ProfileView({
             <button
               type="button"
               onClick={() => setConfirmReset(true)}
-              className="flex min-h-[44px] shrink-0 items-center gap-2 border-2 border-rose-500/60 bg-rose-500/15 px-4 font-pixel text-xs font-bold text-rose-300 hover:bg-rose-500/25 whitespace-nowrap"
+              className="flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl border-2 border-rose-500/60 bg-rose-500/15 px-4 font-pixel text-xs font-bold text-rose-300 hover:bg-rose-500/25 whitespace-nowrap"
             >
               <Trash2 className="h-4 w-4" />
               <span>Zerar Dados</span>
@@ -400,7 +394,7 @@ export function ProfileView({
                   setConfirmReset(false);
                   onResetAllData();
                 }}
-                className="flex min-h-[44px] items-center justify-center border-2 border-rose-400 border-b-4 border-b-rose-900 bg-rose-600 px-4 font-pixel text-xs font-bold text-white hover:bg-rose-500 whitespace-nowrap"
+                className="flex min-h-[44px] items-center justify-center rounded-xl border-2 border-rose-400 border-b-4 border-b-rose-900 bg-rose-600 px-4 font-pixel text-xs font-bold text-white hover:bg-rose-500 whitespace-nowrap"
               >
                 Confirmar Limpeza
               </button>

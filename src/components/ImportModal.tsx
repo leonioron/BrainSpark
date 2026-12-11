@@ -124,7 +124,7 @@ export function ImportModal({
             <button
               type="button"
               onClick={() => setStrategy('merge')}
-              className={`min-h-[48px] border-2 px-3 py-2 text-left transition-colors ${
+              className={`min-h-[48px] rounded-xl border-2 px-3 py-2 text-left transition-colors ${
                 strategy === 'merge'
                   ? 'pixel-chip-active'
                   : 'pixel-chip-idle'
@@ -138,7 +138,7 @@ export function ImportModal({
             <button
               type="button"
               onClick={() => setStrategy('replace')}
-              className={`min-h-[48px] border-2 px-3 py-2 text-left transition-colors ${
+              className={`min-h-[48px] rounded-xl border-2 px-3 py-2 text-left transition-colors ${
                 strategy === 'replace'
                   ? 'border-rose-400 bg-rose-500/15 text-rose-300'
                   : 'pixel-chip-idle'

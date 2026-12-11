@@ -4,11 +4,11 @@
 :root {
   --app-safe-top: max(32px, env(safe-area-inset-top, 0px));
   --app-safe-bottom: max(12px, env(safe-area-inset-bottom, 0px));
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-pixel: 'Silkscreen', 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'M PLUS Rounded 1c', ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, -apple-system, sans-serif;
+  --font-pixel: 'M PLUS Rounded 1c', ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Tema Escuro (Padrão) */
+  /* Tema Escuro */
   --bs-canvas: #090D14;
   --bs-surface: #121824;
   --bs-surface-elevated: #172030;
@@ -67,64 +67,34 @@
   --bs-chart-label: #1E293B;
 }
 
-/* Tema Colorido 1: Arcade Neon 16-Bit */
-[data-theme="colorful"] {
-  --bs-canvas: #150C2E;
-  --bs-surface: #23164B;
-  --bs-surface-elevated: #2F1F63;
-  --bs-inset: #110826;
-  --bs-nav: rgba(24, 13, 54, 0.96);
-  --bs-border: #6D4CC4;
-  --bs-divider: #482E91;
-  --bs-shadow: #090418;
-  --bs-text-primary: #F8FAFC;
-  --bs-text-muted: #C4B5FD;
+/* Tema Portátil — Padrão (Inspirado no console Nintendo 3DS: creme pastel + botões perolados + laranja) */
+[data-theme="handheld"] {
+  --bs-canvas: #EFE7A3;
+  --bs-surface: #F7F5EA;
+  --bs-surface-elevated: #F2EFE2;
+  --bs-inset: #DDD592;
+  --bs-nav: rgba(244, 238, 188, 0.96);
+  --bs-border: #B3AB82;
+  --bs-divider: #C9C08B;
+  --bs-shadow: #9E966C;
+  --bs-text-primary: #4A4634;
+  --bs-text-muted: #6C664C;
 
-  --bs-btn-sec-bg: #2E1D61;
-  --bs-btn-sec-hover: #3B267A;
-  --bs-btn-sec-border: #825EE8;
-  --bs-btn-sec-bottom: #180E38;
-  --bs-btn-sec-text: #F8FAFC;
+  --bs-btn-sec-bg: #F8F6EE;
+  --bs-btn-sec-hover: #FFFFFF;
+  --bs-btn-sec-border: #B6AF8E;
+  --bs-btn-sec-bottom: #8E8769;
+  --bs-btn-sec-text: #4A4634;
 
-  --bs-btn-pri-bg: #22D3EE;
-  --bs-btn-pri-hover: #67E8F9;
-  --bs-btn-pri-border: #CFFAFE;
-  --bs-btn-pri-bottom: #0E7490;
-  --bs-btn-pri-text: #090D14;
+  --bs-btn-pri-bg: #EE7800;
+  --bs-btn-pri-hover: #F98B1B;
+  --bs-btn-pri-border: #FFC47D;
+  --bs-btn-pri-bottom: #AD4F00;
+  --bs-btn-pri-text: #FFFFFF;
 
-  --bs-chart-grid: rgba(167, 139, 250, 0.18);
-  --bs-chart-accent: #22D3EE;
-  --bs-chart-label: #E9D5FF;
-}
-
-/* Tema Colorido 2: Selva 16-Bit (Verde + Laranja + Dourado, sem azul/roxo/preto) */
-[data-theme="forest"] {
-  --bs-canvas: #183D22;
-  --bs-surface: #22522F;
-  --bs-surface-elevated: #2B663B;
-  --bs-inset: #122E19;
-  --bs-nav: rgba(29, 71, 40, 0.96);
-  --bs-border: #488F5A;
-  --bs-divider: #356E44;
-  --bs-shadow: #0B1F11;
-  --bs-text-primary: #F7FEE7;
-  --bs-text-muted: #BEF264;
-
-  --bs-btn-sec-bg: #2A633A;
-  --bs-btn-sec-hover: #347847;
-  --bs-btn-sec-border: #55A66A;
-  --bs-btn-sec-bottom: #15361E;
-  --bs-btn-sec-text: #F7FEE7;
-
-  --bs-btn-pri-bg: #FB923C;
-  --bs-btn-pri-hover: #FDBA74;
-  --bs-btn-pri-border: #FED7AA;
-  --bs-btn-pri-bottom: #C2410C;
-  --bs-btn-pri-text: #140B04;
-
-  --bs-chart-grid: rgba(217, 249, 157, 0.16);
-  --bs-chart-accent: #FACC15;
-  --bs-chart-label: #ECFCCB;
+  --bs-chart-grid: rgba(74, 70, 52, 0.16);
+  --bs-chart-accent: #D96500;
+  --bs-chart-label: #4A4634;
 }
 
 html,
@@ -140,7 +110,7 @@ body,
 
 .font-pixel {
   font-family: var(--font-pixel);
-  letter-spacing: 0.02em;
+  letter-spacing: -0.005em;
 }
 
 .font-mono-tabular {
@@ -152,7 +122,7 @@ body,
   font-variant-numeric: tabular-nums;
 }
 
-/* Fundo sutil estilo grade 16-bit */
+/* Fundo sutil por tema */
 .bg-pixel-grid {
   background-color: var(--bs-canvas);
   background-image:
@@ -167,22 +137,12 @@ body,
     linear-gradient(to bottom, rgba(15, 23, 42, 0.02) 1px, transparent 1px);
 }
 
-[data-theme="colorful"] .bg-pixel-grid {
+[data-theme="handheld"] .bg-pixel-grid {
+  background-color: var(--bs-canvas);
   background-image:
-    radial-gradient(rgba(34, 211, 238, 0.14) 1px, transparent 1px),
-    radial-gradient(rgba(244, 114, 182, 0.10) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 20px 20px, 20px 20px, 100% 4px;
-  background-position: 0 0, 10px 10px, 0 0;
-}
-
-[data-theme="forest"] .bg-pixel-grid {
-  background-image:
-    radial-gradient(rgba(250, 204, 21, 0.12) 1px, transparent 1px),
-    radial-gradient(rgba(251, 146, 60, 0.10) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 20px 20px, 20px 20px, 100% 4px;
-  background-position: 0 0, 10px 10px, 0 0;
+    radial-gradient(rgba(148, 138, 76, 0.24) 1.25px, transparent 1.25px),
+    linear-gradient(180deg, rgba(255, 253, 235, 0.25) 0%, rgba(226, 216, 138, 0.12) 100%);
+  background-size: 16px 16px, 100% 100%;
 }
 
 /* Superfícies & Navegação por Tema */
@@ -211,14 +171,16 @@ body,
 .pixel-brand-badge {
   background-color: var(--bs-btn-pri-bg);
   border: 2px solid var(--bs-btn-pri-border);
+  border-radius: 10px;
   color: var(--bs-btn-pri-text);
   box-shadow: 2px 2px 0 0 var(--bs-shadow);
 }
 
-/* Painel 16-bit com borda dupla e sombra dura sem blur */
+/* Painel arredondado com borda dupla e relevo tátil */
 .pixel-panel {
   background-color: var(--bs-surface);
   border: 2px solid var(--bs-border);
+  border-radius: 18px;
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.06),
     4px 4px 0 0 var(--bs-shadow);
@@ -227,33 +189,37 @@ body,
 .pixel-inset {
   background-color: var(--bs-inset);
   border: 2px solid var(--bs-divider);
-  box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.18);
+  border-radius: 12px;
+  box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.16);
 }
 
 .pixel-danger-panel {
   background-color: var(--bs-surface);
   border: 2px solid rgba(244, 63, 94, 0.55);
+  border-radius: 18px;
   box-shadow: 4px 4px 0 0 var(--bs-shadow);
 }
 
-/* Barra de progresso segmentada estilo RPG 16-bit */
+/* Barra de progresso segmentada */
 .pixel-gauge-fill {
+  border-radius: 8px;
   background-image: repeating-linear-gradient(
     90deg,
     transparent,
     transparent 10px,
-    rgba(9, 13, 20, 0.34) 10px,
-    rgba(9, 13, 20, 0.34) 12px
+    rgba(9, 13, 20, 0.28) 10px,
+    rgba(9, 13, 20, 0.28) 12px
   );
 }
 
-/* Botões táteis estilo arcade 16-bit */
+/* Botões táteis arredondados */
 .pixel-btn-primary {
   background-color: var(--bs-btn-pri-bg);
   color: var(--bs-btn-pri-text);
   border: 2px solid var(--bs-btn-pri-border);
   border-bottom-width: 4px;
   border-bottom-color: var(--bs-btn-pri-bottom);
+  border-radius: 14px;
   box-shadow: 2px 2px 0 0 var(--bs-shadow);
 }
 .pixel-btn-primary:hover:not(:disabled) {
@@ -270,6 +236,7 @@ body,
   border: 2px solid var(--bs-btn-sec-border);
   border-bottom-width: 4px;
   border-bottom-color: var(--bs-btn-sec-bottom);
+  border-radius: 14px;
   box-shadow: 2px 2px 0 0 var(--bs-shadow);
 }
 .pixel-btn-secondary:hover:not(:disabled) {
@@ -283,6 +250,7 @@ body,
 /* Estados interativos reutilizáveis */
 .pixel-chip-active {
   border-color: var(--bs-btn-pri-bg);
+  border-radius: 12px;
   background-color: rgba(245, 158, 11, 0.18);
   color: #FCD34D;
 }
@@ -291,19 +259,17 @@ body,
   background-color: #FDE68A;
   color: #78350F;
 }
-[data-theme="colorful"] .pixel-chip-active {
-  border-color: #22D3EE;
-  background-color: rgba(34, 211, 238, 0.20);
-  color: #67E8F9;
-}
-[data-theme="forest"] .pixel-chip-active {
-  border-color: #FB923C;
-  background-color: rgba(251, 146, 60, 0.24);
-  color: #FED7AA;
+[data-theme="handheld"] .pixel-chip-active {
+  border-color: #D96500;
+  border-bottom-color: #A64B00;
+  background: linear-gradient(180deg, #FFF5E6 0%, #FFE1B8 100%);
+  color: #9A3412;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 4px rgba(138, 96, 36, 0.16);
 }
 
 .pixel-chip-idle {
   border-color: var(--bs-divider);
+  border-radius: 12px;
   background-color: var(--bs-inset);
   color: var(--bs-text-muted);
 }
@@ -314,6 +280,7 @@ body,
 .pixel-node-locked {
   border-color: var(--bs-divider);
   border-bottom-color: var(--bs-shadow);
+  border-radius: 18px;
   background-color: var(--bs-inset);
   color: var(--bs-text-muted);
 }
@@ -321,12 +288,14 @@ body,
 .pixel-node-idle {
   border-color: var(--bs-border);
   border-bottom-color: var(--bs-btn-sec-bottom);
+  border-radius: 18px;
   background-color: var(--bs-surface-elevated);
 }
 
 .pixel-node-done {
   border-color: #10B981;
   border-bottom-color: #065F46;
+  border-radius: 18px;
   background-color: var(--bs-surface-elevated);
   color: #10B981;
 }
@@ -334,6 +303,7 @@ body,
 .pixel-node-current {
   border-color: var(--bs-btn-pri-border);
   border-bottom-color: var(--bs-btn-pri-bottom);
+  border-radius: 18px;
   background-color: var(--bs-btn-pri-bg);
   color: var(--bs-btn-pri-text);
 }
@@ -341,31 +311,122 @@ body,
 .pixel-tile-idle {
   border-color: var(--bs-btn-sec-border);
   border-bottom-color: var(--bs-btn-sec-bottom);
+  border-radius: 12px;
   background-color: var(--bs-surface-elevated);
 }
 
 .pixel-card-back {
   border-color: var(--bs-btn-sec-border);
   border-bottom-color: var(--bs-btn-sec-bottom);
+  border-radius: 12px;
   background-color: var(--bs-surface-elevated);
 }
 
 .pixel-card-revealed {
   border-color: var(--bs-btn-pri-bg);
   border-bottom-color: var(--bs-btn-pri-bottom);
+  border-radius: 12px;
   background-color: var(--bs-surface);
 }
 
 .pixel-reflex-wait {
   border-color: var(--bs-btn-sec-border);
   border-bottom-color: var(--bs-btn-sec-bottom);
+  border-radius: 18px;
   background-color: var(--bs-surface);
   color: var(--bs-text-primary);
 }
 
 .pixel-bar-empty {
   border-color: var(--bs-divider);
+  border-radius: 6px;
   background-color: var(--bs-inset);
+}
+
+/* Acabamento perolado/glossy característico do Tema Portátil (3DS) */
+[data-theme="handheld"] .pixel-panel {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F0 58%, #EAE6D7 100%);
+  border-color: #B9B28E;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -2px 0 rgba(164, 156, 118, 0.24),
+    0 4px 10px rgba(102, 95, 56, 0.16),
+    0 3px 0 0 #ABA37D;
+}
+
+[data-theme="handheld"] .pixel-danger-panel {
+  background: linear-gradient(180deg, #FFFDFC 0%, #FFF2F2 65%, #F5DFDF 100%);
+  border-color: #D97A88;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    0 3px 0 0 #B6707C;
+}
+
+[data-theme="handheld"] .pixel-inset {
+  background-color: #E2DA9B;
+  border-color: #C3BA7B;
+  box-shadow: inset 0 2px 4px rgba(110, 102, 54, 0.16);
+}
+
+[data-theme="handheld"] .pixel-btn-secondary,
+[data-theme="handheld"] .pixel-node-idle,
+[data-theme="handheld"] .pixel-tile-idle,
+[data-theme="handheld"] .pixel-card-back,
+[data-theme="handheld"] .pixel-reflex-wait {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F3EA 58%, #DDD9C8 100%);
+  border-color: #B7B090;
+  border-bottom-color: #8F886C;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.95),
+    0 2px 5px rgba(96, 89, 54, 0.18);
+}
+
+[data-theme="handheld"] .pixel-btn-secondary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F2 62%, #E5E1D2 100%);
+}
+
+[data-theme="handheld"] .pixel-btn-primary,
+[data-theme="handheld"] .pixel-node-current {
+  background: linear-gradient(180deg, #FF9933 0%, #EE7800 58%, #D66400 100%);
+  border-color: #FFC988;
+  border-bottom-color: #A64B00;
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 240, 214, 0.55),
+    0 3px 6px rgba(145, 72, 0, 0.26);
+}
+
+[data-theme="handheld"] .pixel-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #FFA84D 0%, #F58410 58%, #DF6C00 100%);
+}
+
+[data-theme="handheld"] .pixel-brand-badge {
+  background: linear-gradient(180deg, #FF9933 0%, #EE7800 65%, #D66400 100%);
+  border-color: #FFC988;
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 4px rgba(145, 72, 0, 0.25);
+}
+
+[data-theme="handheld"] .pixel-chip-idle {
+  background: linear-gradient(180deg, #FCFAF2 0%, #EAE5D1 100%);
+  border-color: #BEB792;
+  color: #5D5741;
+}
+
+[data-theme="handheld"] .pixel-node-done {
+  background: linear-gradient(180deg, #FFFFFF 0%, #ECFAF2 60%, #D2F0E0 100%);
+  border-color: #34A876;
+  border-bottom-color: #1F7A54;
+  color: #0F7652;
+}
+
+[data-theme="handheld"] .pixel-divider {
+  border-style: dotted;
+  border-color: #BDB377;
+}
+
+[data-theme="handheld"] .pixel-divide > :not(:last-child) {
+  border-bottom: 2px dotted #C6BC82;
 }
 
 /* Ajustes globais de contraste para Tema Claro */
@@ -390,11 +451,38 @@ body,
 [data-theme="light"] .text-lime-400 { color: #4D7C0F; }
 [data-theme="light"] .text-lime-300 { color: #4D7C0F; }
 
-/* Preservar cores explícitas em fundos escuros/saturados no Tema Claro */
+/* Ajustes globais de contraste para Tema Portátil (3DS) */
+[data-theme="handheld"] .text-slate-100 { color: #4A4634; }
+[data-theme="handheld"] .text-slate-200 { color: #544F3B; }
+[data-theme="handheld"] .text-slate-300 { color: #5E5942; }
+[data-theme="handheld"] .text-slate-400 { color: #6C664C; }
+[data-theme="handheld"] .text-slate-500 { color: #7C7559; }
+[data-theme="handheld"] .text-slate-600 { color: #8A8364; }
+[data-theme="handheld"] .text-amber-400 { color: #D96500; }
+[data-theme="handheld"] .text-amber-300 { color: #C25800; }
+[data-theme="handheld"] .text-emerald-400 { color: #16805A; }
+[data-theme="handheld"] .text-emerald-300 { color: #16805A; }
+[data-theme="handheld"] .text-sky-400 { color: #1D78B8; }
+[data-theme="handheld"] .text-sky-300 { color: #1D78B8; }
+[data-theme="handheld"] .text-rose-400 { color: #C93B62; }
+[data-theme="handheld"] .text-rose-300 { color: #C93B62; }
+[data-theme="handheld"] .text-violet-400 { color: #7C44B8; }
+[data-theme="handheld"] .text-cyan-400 { color: #117A8B; }
+[data-theme="handheld"] .text-orange-400 { color: #D96500; }
+[data-theme="handheld"] .text-orange-300 { color: #D96500; }
+[data-theme="handheld"] .text-lime-400 { color: #558216; }
+[data-theme="handheld"] .text-lime-300 { color: #558216; }
+[data-theme="handheld"] .pixel-gauge-fill.bg-amber-500 { background-color: #EE7800; }
+
+/* Preservar cores explícitas em fundos escuros/saturados nos temas claros */
 [data-theme="light"] .bg-rose-600 .text-rose-100,
-[data-theme="light"] .bg-rose-600.text-white { color: #FFFFFF; }
+[data-theme="light"] .bg-rose-600.text-white,
+[data-theme="handheld"] .bg-rose-600 .text-rose-100,
+[data-theme="handheld"] .bg-rose-600.text-white { color: #FFFFFF; }
 [data-theme="light"] .pixel-node-current { color: #090D14; }
 [data-theme="light"] .pixel-btn-primary { color: #090D14; }
+[data-theme="handheld"] .pixel-node-current { color: #FFFFFF; }
+[data-theme="handheld"] .pixel-btn-primary { color: #FFFFFF; }
 
 /* Sudoku adaptado por tema */
 .pixel-sudoku-cell {
@@ -408,18 +496,16 @@ body,
 [data-theme="light"] .pixel-sudoku-related {
   background-color: #B8C4D4;
 }
-[data-theme="colorful"] .pixel-sudoku-related {
-  background-color: rgba(139, 92, 246, 0.18);
-}
-[data-theme="forest"] .pixel-sudoku-related {
-  background-color: rgba(163, 230, 53, 0.14);
+[data-theme="handheld"] .pixel-sudoku-related {
+  background-color: #EBE4B0;
 }
 
-/* Botões Stroop legíveis nos 3 temas */
+/* Botões Stroop legíveis em todos os temas */
 .pixel-stroop-red {
   border: 2px solid rgba(244, 63, 94, 0.75);
   border-bottom-width: 4px;
   border-bottom-color: #881337;
+  border-radius: 14px;
   background-color: rgba(136, 19, 55, 0.55);
   color: #FECDD3;
   box-shadow: 2px 2px 0 0 var(--bs-shadow);
@@ -428,6 +514,7 @@ body,
   border: 2px solid rgba(56, 189, 248, 0.75);
   border-bottom-width: 4px;
   border-bottom-color: #0C4A6E;
+  border-radius: 14px;
   background-color: rgba(12, 74, 110, 0.55);
   color: #BAE6FD;
   box-shadow: 2px 2px 0 0 var(--bs-shadow);
@@ -436,6 +523,7 @@ body,
   border: 2px solid rgba(16, 185, 129, 0.75);
   border-bottom-width: 4px;
   border-bottom-color: #064E3B;
+  border-radius: 14px;
   background-color: rgba(6, 78, 59, 0.55);
   color: #A7F3D0;
   box-shadow: 2px 2px 0 0 var(--bs-shadow);
@@ -444,48 +532,40 @@ body,
   border: 2px solid rgba(245, 158, 11, 0.75);
   border-bottom-width: 4px;
   border-bottom-color: #78350F;
+  border-radius: 14px;
   background-color: rgba(120, 53, 15, 0.55);
   color: #FDE68A;
   box-shadow: 2px 2px 0 0 var(--bs-shadow);
 }
 
-[data-theme="light"] .pixel-stroop-red {
+[data-theme="light"] .pixel-stroop-red,
+[data-theme="handheld"] .pixel-stroop-red {
   background-color: #FFE4E6;
   border-color: #E11D48;
   border-bottom-color: #9F1239;
   color: #881337;
 }
-[data-theme="light"] .pixel-stroop-blue {
+[data-theme="light"] .pixel-stroop-blue,
+[data-theme="handheld"] .pixel-stroop-blue {
   background-color: #E0F2FE;
   border-color: #0284C7;
   border-bottom-color: #075985;
   color: #0C4A6E;
 }
-[data-theme="light"] .pixel-stroop-green {
+[data-theme="light"] .pixel-stroop-green,
+[data-theme="handheld"] .pixel-stroop-green {
   background-color: #D1FAE5;
   border-color: #059669;
   border-bottom-color: #065F46;
   color: #064E3B;
 }
-[data-theme="light"] .pixel-stroop-amber {
+[data-theme="light"] .pixel-stroop-amber,
+[data-theme="handheld"] .pixel-stroop-amber {
   background-color: #FEF3C7;
   border-color: #D97706;
   border-bottom-color: #92400E;
   color: #78350F;
 }
-
-/* Ajustes de destaque no Tema Colorido (Arcade) e Selva */
-[data-theme="colorful"] .text-amber-400 { color: #FACC15; }
-[data-theme="colorful"] .text-amber-300 { color: #22D3EE; }
-[data-theme="colorful"] .text-slate-400 { color: #C4B5FD; }
-[data-theme="colorful"] .text-slate-500 { color: #A78BFA; }
-[data-theme="colorful"] .pixel-gauge-fill.bg-amber-500 { background-color: #EC4899; }
-
-[data-theme="forest"] .text-amber-400 { color: #FACC15; }
-[data-theme="forest"] .text-amber-300 { color: #FED7AA; }
-[data-theme="forest"] .text-slate-400 { color: #D9F99D; }
-[data-theme="forest"] .text-slate-500 { color: #A3E635; }
-[data-theme="forest"] .pixel-gauge-fill.bg-amber-500 { background-color: #FB923C; }
 
 .h-safe-top {
   height: var(--app-safe-top);

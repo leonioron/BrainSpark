@@ -68,7 +68,7 @@ export function TopNav({
                 >
                   {item.label}
                   {isActive && (
-                    <span className="absolute bottom-1 left-0 right-0 h-1 bg-amber-400" />
+                    <span className="absolute bottom-1 left-0 right-0 h-1 rounded-full bg-amber-400" />
                   )}
                 </button>
               );

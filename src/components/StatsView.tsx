@@ -227,7 +227,7 @@ export function StatsView({ data }: StatsViewProps) {
                   </span>
                   <div className="flex w-full flex-1 items-end justify-center">
                     <div
-                      className={`w-full max-w-[30px] border-2 transition-all ${
+                      className={`w-full max-w-[30px] rounded-t-md border-2 transition-all ${
                         xp === 0
                           ? 'pixel-bar-empty'
                           : metGoal

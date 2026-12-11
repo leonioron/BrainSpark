@@ -16,7 +16,7 @@
 ## Recursos Principais
 
 - **Persistência Offline-First**: Armazenamento principal em `IndexedDB` (`brainspark_db`) com espelhamento e fallback automático em `localStorage`.
-- **4 Temas 16-Bit**: *Escuro*, *Claro*, *Arcade Neon* e *Selva* selecionáveis na aba **Perfil**.
+- **3 Temas Visuais**: *Portátil* (padrão, inspirado no console Nintendo 3DS com fundo creme pastel, fonte arredondada e botões perolados), *Claro* e *Escuro*, selecionáveis na aba **Perfil**.
 - **Trilha & Prática Livre**: 24 fases organizadas em 3 capítulos + prática livre com seletor de dificuldade por ícones de cérebro (simples, 1 raio e 3 raios).
 - **Status & Troféus**: Idade Mental estimada, gráficos de XP e pilares cognitivos, histórico de sessões recentes (5 por página) e **15 troféus** (5 por página).
 - **Portabilidade de Dados**: Backup/restauração em `.json` (mesclar ou substituir), exportação em `.csv` e compartilhamento nativo no Android via Capacitor Filesystem & Share.
@@ -47,6 +47,10 @@ Para gerar o APK Android, consulte [`BUILD_APK.md`](./BUILD_APK.md).
 - **Novos jogos (8, 16 e 24 peças)**:
   - Adicionado **Quebra-Cabeça** tradicional com 4 ilustrações 16-bit e botão para espiar a imagem original.
   - Adicionado **Caminho Lógico** com rotação de peças (retas, curvas e pontes de passagem dupla) para conectar o ponto **A** ao ponto **B** com animação do objeto ao completar o trajeto.
+- **Visual Portátil (3DS) como Padrão**:
+  - Bordas arredondadas aplicadas em painéis, cartões, botões, seletores, abas e tabuleiros de jogo.
+  - Novo tema **Portátil** (fundo creme pastel pontilhado, superfícies peroladas e destaque laranja) definido como **tema padrão** do aplicativo, com tipografia arredondada (`M PLUS Rounded 1c`) inspirada na interface do Nintendo 3DS.
+  - Removidos os temas *Arcade* e *Selva*, mantendo os 3 temas principais: **Portátil**, **Claro** e **Escuro**.
 - **Trilha e Estatísticas**: Expansão da Trilha de Treino para 24 fases (3 capítulos) e integração dos 2 novos modos em Prática, Status Cognitivo e Pilares.
 - **Troféus**: Catálogo ampliado de 5 para **15 troféus** cobrindo precisão, ofensiva, trilha, dificuldade máxima, puzzles, lógica, reflexo e metas de XP, com paginação de no máximo **5 troféus por página**.
 - **Tema Claro & Android**: Ajustes de contraste para os novos jogos no Tema Claro e atualização de versão no projeto Android (`versionCode 2`, `versionName "1.1.0"`).

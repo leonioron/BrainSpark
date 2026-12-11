@@ -132,7 +132,7 @@ export function AchievementsView({ data }: AchievementsViewProps) {
             >
               <div className="flex items-start gap-3.5">
                 <div
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center border-2 ${
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 ${
                     item.unlocked
                       ? 'border-emerald-400 bg-emerald-500/20 text-emerald-400'
                       : 'pixel-chip-idle'
@@ -149,7 +149,7 @@ export function AchievementsView({ data }: AchievementsViewProps) {
                     <span
                       title={item.unlocked ? 'Conquista liberada' : 'Conquista bloqueada'}
                       aria-label={item.unlocked ? 'Conquista liberada' : 'Conquista bloqueada'}
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center border-2 ${
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 ${
                         item.unlocked
                           ? 'border-emerald-400 bg-emerald-500/20 text-emerald-400'
                           : 'pixel-chip-idle'

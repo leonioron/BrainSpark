@@ -1318,7 +1318,7 @@ export function GameArenaModal({
                   </p>
                 </div>
 
-                <div className="pixel-panel grid w-full max-w-[340px] grid-cols-3 gap-3 rounded-md p-3">
+                <div className="pixel-panel grid w-full max-w-[340px] grid-cols-3 gap-3 p-3">
                   {Array.from({ length: 9 }).map((_, tileIdx) => {
                     const isLit = litTile === tileIdx;
                     const tapOrder = sequenceInput.indexOf(tileIdx);
@@ -1330,7 +1330,7 @@ export function GameArenaModal({
                         disabled={sequenceStage !== 'INPUT'}
                         onClick={() => handleSequenceTileTap(tileIdx)}
                         aria-label={`Quadrado ${tileIdx + 1}`}
-                        className={`flex aspect-square min-h-[76px] items-center justify-center rounded-md border-2 border-b-4 transition-all duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                        className={`flex aspect-square min-h-[76px] items-center justify-center rounded-xl border-2 border-b-4 transition-all duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
                           isLit
                             ? 'translate-y-0.5 border-amber-200 border-b-amber-500 bg-amber-400 ring-4 ring-amber-400/35 shadow-[0_0_16px_rgba(245,158,11,0.65)]'
                             : wasTapped && sequenceStage === 'INPUT'
@@ -1350,7 +1350,7 @@ export function GameArenaModal({
                 <button
                   type="button"
                   onClick={handleReflexTap}
-                  className={`flex min-h-[260px] w-full flex-col items-center justify-center rounded-md border-2 border-b-[6px] p-6 text-center shadow-[4px_4px_0_0_var(--bs-shadow)] transition-colors duration-100 select-none active:translate-y-1 active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                  className={`flex min-h-[260px] w-full flex-col items-center justify-center rounded-2xl border-2 border-b-[6px] p-6 text-center shadow-[4px_4px_0_0_var(--bs-shadow)] transition-colors duration-100 select-none active:translate-y-1 active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
                     reflexSignal === 'GO'
                       ? 'border-amber-200 border-b-amber-700 bg-amber-500 text-[#090D14]'
                       : reflexSignal === 'NOGO'
@@ -1406,7 +1406,7 @@ export function GameArenaModal({
                         disabled={card.matched || flippedIndices.includes(idx)}
                         onClick={() => handlePairCardTap(idx)}
                         aria-label={isRevealed ? `Carta ${card.pairId + 1}` : 'Carta virada'}
-                        className={`flex aspect-square min-h-[48px] w-full items-center justify-center rounded-md border-2 border-b-4 shadow-[2px_2px_0_0_var(--bs-shadow)] transition-all duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                        className={`flex aspect-square min-h-[48px] w-full items-center justify-center rounded-xl border-2 border-b-4 shadow-[2px_2px_0_0_var(--bs-shadow)] transition-all duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
                           card.matched
                             ? 'border-emerald-400/70 border-b-emerald-800 bg-emerald-500/20'
                             : isRevealed
@@ -1430,7 +1430,7 @@ export function GameArenaModal({
             {mode === 'sudoku' && (
               <div className="flex flex-col items-center gap-4">
                 <div
-                  className={`grid w-full overflow-hidden rounded-md border-2 border-amber-500/60 bg-[var(--bs-canvas)] shadow-[4px_4px_0_0_var(--bs-shadow)] ${
+                  className={`grid w-full overflow-hidden rounded-2xl border-2 border-amber-500/60 bg-[var(--bs-canvas)] shadow-[4px_4px_0_0_var(--bs-shadow)] ${
                     sudokuPuzzle.gridSize === 4
                       ? 'max-w-[296px] grid-cols-4'
                       : 'max-w-[396px] grid-cols-9'
@@ -1505,7 +1505,7 @@ export function GameArenaModal({
                       type="button"
                       disabled={!selectedCell || sudokuBoard[selectedCell[0]]?.[selectedCell[1]] !== null}
                       onClick={() => handleSudokuDigitInput(num)}
-                      className="pixel-btn-secondary flex min-h-[46px] items-center justify-center rounded-md text-base font-bold text-slate-100 font-mono-tabular hover:border-amber-400/70 disabled:opacity-40"
+                      className="pixel-btn-secondary flex min-h-[46px] items-center justify-center text-base font-bold text-slate-100 font-mono-tabular hover:border-amber-400/70 disabled:opacity-40"
                     >
                       {num}
                     </button>
@@ -1541,13 +1541,13 @@ export function GameArenaModal({
                 </div>
 
                 <div
-                  className={`pixel-panel w-full overflow-hidden rounded-md p-2 ${
+                  className={`pixel-panel w-full overflow-hidden p-2 ${
                     jigsawPuzzle.rows === 6 ? 'max-w-[288px]' : 'max-w-[336px]'
                   }`}
                 >
                   {jigsawPeek ? (
                     <div
-                      className="w-full overflow-hidden border-2 border-amber-400/70"
+                      className="w-full overflow-hidden rounded-xl border-2 border-amber-400/70"
                       style={{
                         aspectRatio: `${jigsawPuzzle.cols} / ${jigsawPuzzle.rows}`,
                       }}
@@ -1560,7 +1560,7 @@ export function GameArenaModal({
                     </div>
                   ) : (
                     <div
-                      className={`grid w-full grid-cols-4 transition-all ${
+                      className={`grid w-full grid-cols-4 overflow-hidden rounded-xl transition-all ${
                         correctCount >= jigsawPuzzle.totalPieces ? 'gap-0' : 'gap-1'
                       }`}
                     >
@@ -1579,10 +1579,10 @@ export function GameArenaModal({
                               solvedAll
                                 ? 'border-0'
                                 : isSelected
-                                  ? 'z-10 scale-[0.94] border-2 border-amber-300 ring-2 ring-amber-400'
+                                  ? 'z-10 scale-[0.94] rounded-lg border-2 border-amber-300 ring-2 ring-amber-400'
                                   : isInPlace
-                                    ? 'border-2 border-emerald-400/80'
-                                    : 'border border-black/60 hover:brightness-110'
+                                    ? 'rounded-lg border-2 border-emerald-400/80'
+                                    : 'rounded-lg border border-black/60 hover:brightness-110'
                             }`}
                           >
                             <JigsawArtSvg
@@ -1594,7 +1594,7 @@ export function GameArenaModal({
                             {isInPlace && !solvedAll && (
                               <span
                                 aria-hidden="true"
-                                className="pointer-events-none absolute right-1 top-1 h-2.5 w-2.5 border border-[#090D14] bg-emerald-400"
+                                className="pointer-events-none absolute right-1 top-1 h-2.5 w-2.5 rounded-full border border-[#090D14] bg-emerald-400"
                               />
                             )}
                           </button>
@@ -1610,7 +1610,7 @@ export function GameArenaModal({
             {mode === 'pathlink' && (
               <div className="flex flex-col items-center gap-1.5">
                 <div
-                  className={`w-full rounded-md border-4 border-[#0E4A32] bg-[#0B2B1E] p-2.5 shadow-[4px_4px_0_0_var(--bs-shadow)] ${
+                  className={`w-full rounded-2xl border-4 border-[#0E4A32] bg-[#0B2B1E] p-2.5 shadow-[4px_4px_0_0_var(--bs-shadow)] ${
                     pathPuzzle.rows === 6 ? 'max-w-[288px]' : 'max-w-[336px]'
                   }`}
                 >
@@ -1626,7 +1626,7 @@ export function GameArenaModal({
                   </div>
 
                   {/* Tabuleiro de Peças + Objeto Animado */}
-                  <div className="relative grid w-full grid-cols-4 border-2 border-[#061A12]">
+                  <div className="relative grid w-full grid-cols-4 overflow-hidden rounded-xl border-2 border-[#061A12]">
                     {pathTiles.map((tile, idx) => {
                       const key = `${tile.row}-${tile.col}`;
                       const energizedSet = pathFlow.energizedMap.get(key);

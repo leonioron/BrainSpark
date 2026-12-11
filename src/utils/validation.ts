@@ -33,7 +33,7 @@ const VALID_MODES = new Set([
   'pathlink',
 ]);
 const VALID_DIFFICULTIES = new Set(['warmup', 'standard', 'blitz']);
-const VALID_THEMES = new Set<AppTheme>(['dark', 'light', 'colorful', 'forest']);
+const VALID_THEMES = new Set<AppTheme>(['handheld', 'light', 'dark']);
 const VALID_NODE_IDS = new Set(SPARK_NODES.map((n) => n.id));
 
 function isValidDateKey(value: unknown): value is string {
@@ -136,7 +136,7 @@ export function parseAndValidateBackupJson(rawText: string): {
       soundEnabled: typeof rawProfile.soundEnabled === 'boolean' ? rawProfile.soundEnabled : true,
       theme: VALID_THEMES.has(rawProfile.theme as AppTheme)
         ? (rawProfile.theme as AppTheme)
-        : 'dark',
+        : 'handheld',
       currentStreak: Math.max(0, Math.round(Number(rawProfile.currentStreak) || 0)),
       longestStreak: Math.max(0, Math.round(Number(rawProfile.longestStreak) || 0)),
       lastActiveDate: isValidDateKey(rawProfile.lastActiveDate) ? rawProfile.lastActiveDate : null,
@@ -204,7 +204,7 @@ export function mergeBrainSparkData(
       displayName: current.profile.displayName || incoming.profile.displayName,
       dailyXpGoal: current.profile.dailyXpGoal,
       soundEnabled: current.profile.soundEnabled,
-      theme: current.profile.theme || incoming.profile.theme || 'dark',
+      theme: current.profile.theme || incoming.profile.theme || 'handheld',
       currentStreak: Math.max(current.profile.currentStreak, incoming.profile.currentStreak),
       longestStreak: Math.max(current.profile.longestStreak, incoming.profile.longestStreak),
       lastActiveDate: latestActive,

@@ -40,7 +40,7 @@ export function Toast({ toast, onDismiss }: ToastProps) {
           type="button"
           onClick={onDismiss}
           aria-label="Fechar notificação"
-          className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center text-slate-400 hover:bg-white/8 hover:text-slate-100"
+          className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-black/10 hover:text-slate-100"
         >
           <X className="h-4 w-4" />
         </button>

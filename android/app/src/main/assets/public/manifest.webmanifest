@@ -4,8 +4,8 @@
   "description": "Treino cognitivo diário com trilha de XP, estimativa de Idade Mental e desafios de memória e tempo de resposta.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090D14",
-  "theme_color": "#090D14",
+  "background_color": "#EFE7A3",
+  "theme_color": "#EFE7A3",
   "icons": [
     {
       "src": "/icon.svg",

@@ -165,7 +165,7 @@ export function PathView({
                             )}
 
                             {isCompleted && (
-                              <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center border-2 border-[var(--bs-canvas)] bg-emerald-400 text-[#090D14]">
+                              <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border-2 border-[var(--bs-canvas)] bg-emerald-400 text-[#090D14]">
                                 <Check className="h-3.5 w-3.5 stroke-[3]" />
                               </span>
                             )}

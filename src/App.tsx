@@ -79,7 +79,17 @@ export default function App() {
   );
 
   useEffect(() => {
-    document.documentElement.dataset.theme = data.profile.theme || 'dark';
+    const activeTheme = data.profile.theme || 'handheld';
+    document.documentElement.dataset.theme = activeTheme;
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    if (metaThemeColor) {
+      const colorMap: Record<AppTheme, string> = {
+        handheld: '#EFE7A3',
+        light: '#C5D0DD',
+        dark: '#090D14',
+      };
+      metaThemeColor.setAttribute('content', colorMap[activeTheme] ?? '#EFE7A3');
+    }
   }, [data.profile.theme]);
 
   useEffect(() => {
