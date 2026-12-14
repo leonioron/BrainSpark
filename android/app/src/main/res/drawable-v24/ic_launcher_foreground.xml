@@ -3,18 +3,11 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Subtle shadow under bolt -->
+    <!-- Crisp dark slate-navy Zap lightning bolt matching Claro header badge -->
     <path
-        android:fillColor="#66A64B00"
-        android:pathData="M57.2,28.5 L35.8,54.8 H53.6 L50.8,76.5 L72.2,50.2 H54.4 L57.2,28.5 Z"
-        android:strokeWidth="2.8"
-        android:strokeColor="#66A64B00"
-        android:strokeLineJoin="round" />
-    <!-- Crisp white Zap lightning bolt matching header icon -->
-    <path
-        android:fillColor="#FFFFFF"
+        android:fillColor="#0F172A"
         android:pathData="M57.2,26.8 L35.8,53.1 H53.6 L50.8,74.8 L72.2,48.5 H54.4 L57.2,26.8 Z"
         android:strokeWidth="2.8"
-        android:strokeColor="#FFFFFF"
+        android:strokeColor="#0F172A"
         android:strokeLineJoin="round" />
 </vector>

@@ -39,16 +39,16 @@ const THEME_OPTIONS: {
   swatches: [string, string, string];
 }[] = [
   {
-    id: 'handheld',
-    label: 'Portátil',
-    desc: 'Creme + laranja (Padrão)',
-    swatches: ['#EFE7A3', '#FAF8F0', '#EE7800'],
-  },
-  {
     id: 'light',
     label: 'Claro',
-    desc: 'Prata suave + âmbar',
+    desc: 'Prata suave + âmbar (Padrão)',
     swatches: ['#CED8E4', '#F7FAFD', '#F59E0B'],
+  },
+  {
+    id: 'handheld',
+    label: 'Portátil',
+    desc: 'Creme + laranja',
+    swatches: ['#EFE7A3', '#FAF8F0', '#EE7800'],
   },
   {
     id: 'dark',
@@ -234,7 +234,7 @@ export function ProfileView({
 
           <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             {THEME_OPTIONS.map((option) => {
-              const isSelected = (profile.theme || 'handheld') === option.id;
+              const isSelected = (profile.theme || 'light') === option.id;
               return (
                 <button
                   key={option.id}

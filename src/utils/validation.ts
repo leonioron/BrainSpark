@@ -136,7 +136,7 @@ export function parseAndValidateBackupJson(rawText: string): {
       soundEnabled: typeof rawProfile.soundEnabled === 'boolean' ? rawProfile.soundEnabled : true,
       theme: VALID_THEMES.has(rawProfile.theme as AppTheme)
         ? (rawProfile.theme as AppTheme)
-        : 'handheld',
+        : 'light',
       currentStreak: Math.max(0, Math.round(Number(rawProfile.currentStreak) || 0)),
       longestStreak: Math.max(0, Math.round(Number(rawProfile.longestStreak) || 0)),
       lastActiveDate: isValidDateKey(rawProfile.lastActiveDate) ? rawProfile.lastActiveDate : null,
@@ -204,7 +204,7 @@ export function mergeBrainSparkData(
       displayName: current.profile.displayName || incoming.profile.displayName,
       dailyXpGoal: current.profile.dailyXpGoal,
       soundEnabled: current.profile.soundEnabled,
-      theme: current.profile.theme || incoming.profile.theme || 'handheld',
+      theme: current.profile.theme || incoming.profile.theme || 'light',
       currentStreak: Math.max(current.profile.currentStreak, incoming.profile.currentStreak),
       longestStreak: Math.max(current.profile.longestStreak, incoming.profile.longestStreak),
       lastActiveDate: latestActive,

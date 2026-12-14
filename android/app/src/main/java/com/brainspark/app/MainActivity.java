@@ -11,7 +11,7 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
-    private static final String APP_BACKGROUND_HEX = "#EFE7A3";
+    private static final String APP_BACKGROUND_HEX = "#CED8E4";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

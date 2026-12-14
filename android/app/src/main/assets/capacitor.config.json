@@ -2,11 +2,11 @@
 	"appId": "com.brainspark.app",
 	"appName": "BrainSpark",
 	"webDir": "dist",
-	"backgroundColor": "#EFE7A3",
+	"backgroundColor": "#CED8E4",
 	"server": {
 		"androidScheme": "https"
 	},
 	"android": {
-		"backgroundColor": "#EFE7A3"
+		"backgroundColor": "#CED8E4"
 	}
 }

@@ -79,7 +79,7 @@ export default function App() {
   );
 
   useEffect(() => {
-    const activeTheme = data.profile.theme || 'handheld';
+    const activeTheme = data.profile.theme || 'light';
     document.documentElement.dataset.theme = activeTheme;
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
     if (metaThemeColor) {
@@ -88,7 +88,7 @@ export default function App() {
         light: '#CED8E4',
         dark: '#0E1420',
       };
-      metaThemeColor.setAttribute('content', colorMap[activeTheme] ?? '#EFE7A3');
+      metaThemeColor.setAttribute('content', colorMap[activeTheme] ?? '#CED8E4');
     }
   }, [data.profile.theme]);
 
